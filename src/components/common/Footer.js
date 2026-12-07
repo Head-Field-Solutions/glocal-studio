@@ -300,7 +300,7 @@ function Footer() {
 									className={styles.footerLink}
 								>
 									<span>{routes.about.label}</span>
-								</Link>
+								</Link>		
 								<Link
 									to={routes.services.href}
 									data-replace={routes.services.label}
