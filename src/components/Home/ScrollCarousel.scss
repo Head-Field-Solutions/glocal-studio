@@ -5,7 +5,8 @@
 .scene {
 	perspective: 900px;
 	position: relative;
-	height: 80vh;
+	height: 60vh;
+	min-height: 480px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -100,14 +101,30 @@
 
 
 @media screen and (max-width: 768px) {
+	.scene {
+		perspective: 1000px;
+		height: 56vh;
+		min-height: 400px;
+		margin: 0;
+	}
 	.scene__title {
 		text-align: center;
-		padding: 0 20px;
+		padding: 24px 20px 0;
 		font-weight: 600;
 		letter-spacing: -1px;
 		line-height: 32px;
 	}
-	.carousel__cell{
-		width: 280px;
+	.carousel {
+		width: 180px;
+		height: 230px;
+		margin: -115px 0 0 -90px;
+		transform: translateZ(-280px) rotateY(0deg);
+	}
+	.scene:nth-child(even) .carousel {
+		transform: translateZ(-280px) rotateY(45deg);
+	}
+	.carousel__cell {
+		width: 170px;
+		height: 220px;
 	}
 }

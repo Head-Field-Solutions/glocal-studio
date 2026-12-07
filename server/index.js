@@ -128,9 +128,22 @@ app.use(renderer);
 // Don't start the server manually if running in Vercel
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 3000;
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT} `);
   });
+
+  const cleanup = () => {
+    if (server.closeAllConnections) {
+      server.closeAllConnections();
+    }
+    server.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 500).unref();
+  };
+  process.on('SIGINT', cleanup);
+  process.on('SIGTERM', cleanup);
+  process.once('SIGUSR2', cleanup);
 }
 
 // Export for Vercel

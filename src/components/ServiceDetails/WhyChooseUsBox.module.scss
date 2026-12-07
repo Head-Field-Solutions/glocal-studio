@@ -1,56 +1,118 @@
 .whyChooseUsBoxContainer {
-	// display: flex;
-	// align-items: stretch;
-	margin: 80px 0;
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 16px;
+	margin: 28px 0 24px;
 }
 
 .whyChooseUsBox {
-	// width: 20%;
-	// margin-right: 4%;
 	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 22px 18px 24px;
+	background: rgba(255, 255, 255, 0.75);
+	border: 1px solid rgba(0, 0, 0, 0.07);
+	border-radius: 16px;
+	backdrop-filter: blur(8px);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
 
-    padding-bottom: 80px;
-
-	&:last-child {
-		margin-right: 0;
+	&:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
 	}
 
 	&::after {
 		position: absolute;
 		content: "";
-		height: 4px;
+		height: 3px;
 		background-image: linear-gradient(to left, #347bed, #de0d89);
-		margin-top: 60px;
-		width: 100%;
-		display: block;
+		width: calc(100% - 36px);
+		left: 18px;
 		bottom: 0;
+		border-radius: 2px;
 	}
 }
 
-.title {
-	font-size: 28px;
-	font-weight: 500;
-	line-height: 1.2;
+.cardHeader {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	margin-bottom: 8px;
 }
 
 .icon {
-	height: 60px;
+	height: 38px;
+	width: auto;
+}
+
+.title {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: #111;
+}
+
+.content {
+	font-size: 13px;
+	line-height: 1.45;
+	color: #555;
+	margin-bottom: 12px;
+}
+
+.uspList {
+	list-style: none;
+	padding: 0;
+	margin: auto 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+	padding-top: 10px;
+}
+
+.uspItem {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 12px;
+	line-height: 1.35;
+	color: #333;
+
+	span {
+		flex: 1;
+	}
 }
 
 .tickIcon {
-	width: 24px;
+	width: 14px;
+	height: 14px;
+	margin-top: 2px;
+	flex-shrink: 0;
 }
 
-
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 1100px) {
 	.whyChooseUsBoxContainer {
-		margin: 60px 0 20px;
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media screen and (max-width: 768px) {
+	.whyChooseUsBoxContainer {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
+		margin: 20px 0 10px;
 	}
 	.whyChooseUsBox {
-		padding-bottom: 40px;
+		padding: 16px 14px;
 	}
 	.title {
-		font-size: 32px;
-		letter-spacing: -1px;
+		font-size: 15px;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.whyChooseUsBoxContainer {
+		grid-template-columns: 1fr;
 	}
 }

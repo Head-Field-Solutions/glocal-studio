@@ -10,6 +10,7 @@ import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 
 import { routes } from "./utils/routesPath";
+import { initRecaptchaChallengeHandler } from "./utils/recaptchaChallengeHandler";
 
 import * as styles from "./App.module.scss";
 
@@ -30,18 +31,37 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App({ initialData = {} }) {
 	const backToTopRef = useRef(null);
+	const lenisRef = useRef(null);
 
 	const { pathname } = useLocation();
 
 	const [bootstrappedData, setBootstrappedData] = useState(initialData);
 
 	const scrollToTop = () => {
-		window.scrollTo({
-			top: 0,
-			left: 0,
-			behavior: 'smooth'
-		});
+		if (lenisRef.current) {
+			lenisRef.current.scrollTo(0);
+		} else {
+			window.scrollTo({
+				top: 0,
+				left: 0,
+				behavior: 'smooth'
+			});
+		}
 	};
+
+	useEffect(() => {
+		// Prevent browser from restoring scroll to bottom on route change
+		if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+			window.history.scrollRestoration = 'manual';
+		}
+	}, []);
+
+	useEffect(() => {
+		const cleanupChallenge = initRecaptchaChallengeHandler();
+		return () => {
+			if (cleanupChallenge) cleanupChallenge();
+		};
+	}, []);
 
 	useEffect(() => {
 		// Flush the initialData after hydration
@@ -64,7 +84,7 @@ function App({ initialData = {} }) {
       start: "top top",             // when top of page meets top of viewport
       end: "bottom bottom",         // until bottom of page meets bottom of viewport
       onUpdate: (self) => {
-        // If scrolled past 30% of the page, show the button; otherwise hide it
+        // If scrolled past 20% of the page, show the button; otherwise hide it
         if (self.progress > 0.2) {
           // Fade in the button
           gsap.to(btt, { autoAlpha: 1, duration: 0.3 });
@@ -76,24 +96,72 @@ function App({ initialData = {} }) {
     });
   }, [pathname]);
 
-	useEffect( () => {
+	useEffect(() => {
 		// Dynamically import only on client-side after hydration
-    import('lenis').then((mod) => {
+		let tickerCallback = null;
+
+		import('lenis').then((mod) => {
 			/** For smooth scroll */
 			const lenis = new mod.default();
+			lenisRef.current = lenis;
+			window.lenis = lenis;
 
-			function raf(time) {
-				lenis.raf(time);
-				requestAnimationFrame(raf);
+			// Synchronize Lenis scroll updates with GSAP ScrollTrigger
+			lenis.on('scroll', ScrollTrigger.update);
+
+			// Add Lenis's raf to GSAP ticker for frame-perfect sync
+			tickerCallback = (time) => {
+				lenis.raf(time * 1000);
+			};
+			gsap.ticker.add(tickerCallback);
+			gsap.ticker.lagSmoothing(0);
+		});
+
+		return () => {
+			if (tickerCallback) {
+				gsap.ticker.remove(tickerCallback);
 			}
-
-			requestAnimationFrame(raf);
-    });
-  }, []);
+			if (lenisRef.current) {
+				lenisRef.current.destroy();
+				lenisRef.current = null;
+			}
+		};
+	}, []);
 
 	useEffect(() => {
-    scrollToTop();
-  }, [pathname]);
+		if (typeof window === 'undefined') return;
+
+		// Immediately reset scroll position on route change
+		window.scrollTo(0, 0);
+		document.documentElement.scrollTop = 0;
+		document.body.scrollTop = 0;
+
+		if (lenisRef.current) {
+			lenisRef.current.scrollTo(0, { immediate: true });
+		}
+
+		// Ensure loaded chunk and GSAP triggers are properly positioned at top
+		const rafId = requestAnimationFrame(() => {
+			window.scrollTo(0, 0);
+			if (lenisRef.current) {
+				lenisRef.current.scrollTo(0, { immediate: true });
+			}
+			ScrollTrigger.refresh();
+		});
+
+		const timer = setTimeout(() => {
+			window.scrollTo(0, 0);
+			if (lenisRef.current) {
+				lenisRef.current.scrollTo(0, { immediate: true });
+			}
+			ScrollTrigger.refresh();
+		}, 80);
+
+		return () => {
+			cancelAnimationFrame(rafId);
+			clearTimeout(timer);
+		};
+	}, [pathname]);
 
   return (  
 		<>

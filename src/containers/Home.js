@@ -98,12 +98,13 @@ function Home() {
 						elementProps={{
 							size: 12,
 							container: true,
+							justifyContent: "center",
 						}}
 					>
-						<Grid size={{xs: 12, md: 8}} offset={{xs: 0, md: 2}} className={styles.whyBrandSmallText}>
+						<Grid size={{xs: 12, md: 8}} className={styles.whyBrandSmallText}>
 							At Glocal Studio, every render passes through a meticulous in-house review by architects, designers, and product specialists, ensuring accuracy, proportion, and realism at every stage. From light balance to material fidelity, nothing leaves our studio without expert validation. {isMobile && <><br/> <br/></>}The result? Consistent, production-ready visuals that meet the highest global standards.
 						</Grid>
-						<Grid size={{xs: 12, md:8}} offset={{xs:0, md:2}} className={styles.whyBrandSmallAnotherText}>
+						<Grid size={{xs: 12, md: 8}} className={styles.whyBrandSmallAnotherText}>
 							Because great visuals aren't guessed, they're created.<br/>
 							Every pixel checked. Every detail verified. Every time.
 						</Grid>

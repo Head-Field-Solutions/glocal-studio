@@ -1,0 +1,2 @@
+export const RECAPTCHA_SITE_KEY = '6LeISy4uAAAAACY2iSilM1SexxQ-JXvhE0dscD5H';
+export const RECAPTCHA_SECRET_KEY = '6LeISy4uAAAAABGcNX8Ms-flUYhWRrbV7hsiSfdp';

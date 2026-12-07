@@ -15,7 +15,7 @@ export default function App() {
 	const cardData = [
 		{
 			id: 1,
-			title: <>Studio-grade quality without agency-level costs.</>,
+			title: "Studio-grade quality without agency-level costs.",
 			text: "We handle everything-from concept detailing, material accuracy, lighting precision, to photorealistic rendering-while keeping costs impressively competitive.",
 			textMobile: "We handle everything-from concept detailing, material accuracy, lighting precision, to photorealistic rendering-while keeping costs impressively competitive.",
 			imgSrc: uspIcon1,

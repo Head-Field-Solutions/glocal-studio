@@ -3,7 +3,9 @@ import { Link , useLocation, useNavigate } from 'react-router-dom';
 import {
 	Grid2 as Grid,
 	AppBar,
-	Menu as MenuDesktop
+	Popper,
+	Paper,
+	Fade
 } from '@mui/material';
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
@@ -34,63 +36,113 @@ function Header() {
 	const navBar = useRef(null);
 	const anchorEl = useRef(null);
 	const scrollTriggerRef = useRef(null);
+	const hideAnimRef = useRef(null);
+	const menuOpenRef = useRef(false);
+	const timeoutRef = useRef(null);
 
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	useEffect(() => {
+		menuOpenRef.current = menuOpen;
+	}, [menuOpen]);
+
+	const handleMenuEnter = () => {
+		if (timeoutRef.current) {
+			clearTimeout(timeoutRef.current);
+		}
+		setMenuOpen(true);
+	};
+
+	const handleMenuLeave = () => {
+		if (timeoutRef.current) {
+			clearTimeout(timeoutRef.current);
+		}
+		timeoutRef.current = setTimeout(() => {
+			setMenuOpen(false);
+		}, 250);
+	};
+
+	const handleMenuClose = () => {
+		if (timeoutRef.current) {
+			clearTimeout(timeoutRef.current);
+		}
+		setMenuOpen(false);
+	};
+
+	useEffect(() => {
 		const nav = navBar.current;
+		if (!nav) return;
 
-		// Create animation to hide the nav
-		const hideAnim = gsap.fromTo(
-			nav,
-			{ yPercent: 0 },
-			{ yPercent: -120, duration: 0.40, paused: true }
-		);
+		let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+		let isHidden = false;
 
-		// Create ScrollTrigger to toggle animation based on scroll direction
-		scrollTriggerRef.current = ScrollTrigger.create({
-			start: 0,
-			end: "max",
-			onUpdate: (self) => {
-				if (self.direction === -1) {
-					// scrolling up
-					hideAnim.reverse();
-				} else {
-					// scrolling down
-					hideAnim.play();
-				}
+		const showHeader = () => {
+			if (!isHidden) return;
+			isHidden = false;
+			gsap.to(nav, {
+				yPercent: 0,
+				duration: 0.35,
+				ease: "power2.out",
+				overwrite: "auto"
+			});
+		};
+
+		const hideHeader = () => {
+			if (isHidden || menuOpenRef.current) return;
+			isHidden = true;
+			gsap.to(nav, {
+				yPercent: -120,
+				duration: 0.35,
+				ease: "power2.out",
+				overwrite: "auto"
+			});
+		};
+
+		const handleScroll = () => {
+			if (menuOpenRef.current) return;
+			const currentScrollY = window.scrollY;
+
+			// Always show at top of page
+			if (currentScrollY <= 50) {
+				showHeader();
+				lastScrollY = currentScrollY;
+				return;
 			}
-		});
+
+			const diff = currentScrollY - lastScrollY;
+
+			// Threshold of 8px to filter out micro-jitters
+			if (diff < -8) {
+				// Scrolling UP
+				showHeader();
+			} else if (diff > 8) {
+				// Scrolling DOWN
+				hideHeader();
+			}
+
+			lastScrollY = currentScrollY;
+		};
+
+		window.addEventListener("scroll", handleScroll, { passive: true });
 
 		return () => {
-			scrollTriggerRef.current?.kill();
+			window.removeEventListener("scroll", handleScroll);
+			if (timeoutRef.current) {
+				clearTimeout(timeoutRef.current);
+			}
 		};
 	}, []);
 
 	// Reset scroll and show navbar on route change
 	useEffect(() => {
-		// Make sure nav is visible on route change
-		gsap.to(navBar.current, {
-			yPercent: 0,
-			duration: 0.40
-		});
-
-		// Refresh ScrollTrigger in case layout changes
-		ScrollTrigger.refresh();
+		if (navBar.current) {
+			gsap.set(navBar.current, { yPercent: 0 });
+		}
 	}, [pathname]);
 
 	useEffect(() => {
-		setMenuOpen(false);
+		handleMenuClose();
 	}, [pathname]);
-
-	const handleMenuOpen = (e) => {
-		setMenuOpen(true);
-		e.preventDefault();
-	};
-
-	const handleMenuClose = () => {
-		setMenuOpen(false);
-	}
 
 	const handleLogoClick = () => {
 		navigate("/");
@@ -152,6 +204,7 @@ function Header() {
 										to={routes.home.href}
 										data-replace={routes.home.label}
 										className={styles.headerLink}
+										onMouseEnter={handleMenuClose}
 									>
 										<span>{routes.home.label}</span>
 									</Link>
@@ -159,6 +212,7 @@ function Header() {
 										to={routes.about.href}
 										data-replace={routes.about.label}
 										className={styles.headerLink}
+										onMouseEnter={handleMenuClose}
 									>
 										<span>{routes.about.label}</span>
 									</Link>
@@ -166,7 +220,9 @@ function Header() {
 										to={routes.services.href}
 										data-replace={routes.services.label}
 										className={styles.headerLink}
-										onMouseEnter={handleMenuOpen}
+										onMouseEnter={handleMenuEnter}
+										onMouseLeave={handleMenuLeave}
+										onClick={handleMenuClose}
 										ref={anchorEl}
 									>
 										<span>{routes.services.label}</span>
@@ -175,6 +231,7 @@ function Header() {
 										to={routes.portfolio.href}
 										data-replace={routes.portfolio.label}
 										className={styles.headerLink}
+										onMouseEnter={handleMenuClose}
 									>
 										<span>{routes.portfolio.label}</span>
 									</Link>
@@ -182,6 +239,7 @@ function Header() {
 										to={routes["contact-us"].href}
 										data-replace={routes["contact-us"].label}
 										className={styles.headerLink}
+										onMouseEnter={handleMenuClose}
 									>
 										<span>{routes["contact-us"].label}</span>
 									</Link>
@@ -206,29 +264,26 @@ function Header() {
 									let's get started
 								</LinkButton>
 							</Grid>
-							<MenuDesktop
-								id="simple-menu"
-								anchorEl={anchorEl.current}
+							<Popper
+								id="services-mega-menu"
 								open={menuOpen}
-								onClose={handleMenuClose}
-								PaperProps={{
-									onClick: handleMenuClose
-								}}
-								anchorOrigin={{
-									vertical: "bottom",
-									horizontal: "center",
-								}}
-								transformOrigin={{
-									vertical: "top",
-									horizontal: "center",
-								}}
-								PopoverClasses={{
-									paper: styles.menuPopover,
-									root: styles.menuRoot
-								}}
+								anchorEl={navBar.current}
+								placement="bottom"
+								transition
+								style={{ zIndex: 1200 }}
 							>
-								<MegaMenu onClose={handleMenuClose} />
-							</MenuDesktop>
+								{({ TransitionProps }) => (
+									<Fade {...TransitionProps} timeout={200}>
+										<Paper
+											className={styles.menuPopover}
+											onMouseEnter={handleMenuEnter}
+											onMouseLeave={handleMenuLeave}
+										>
+											<MegaMenu onClose={handleMenuClose} />
+										</Paper>
+									</Fade>
+								)}
+							</Popper>
 						</>
 					)
 				}

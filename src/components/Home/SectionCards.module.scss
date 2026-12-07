@@ -13,6 +13,7 @@
 	align-items: center;
 	background: #060010;
 	color: #b5b1b5;
+	overflow: hidden;
 
 	&:nth-child(1) {
 		.img {
@@ -72,6 +73,10 @@
 	right: 30px;
 	bottom: 0;
 	width: 52%;
+	max-height: 100%;
+	object-fit: contain;
+	padding-top: 30px;
+	box-sizing: border-box;
 	z-index: 1;
 }
 
@@ -148,6 +153,10 @@
 		.img {
 			width: 75% !important;
 			max-width: 500px;
+			max-height: 55%;
+			object-fit: contain;
+			padding-top: 20px;
+			box-sizing: border-box;
 			right: auto !important;
 		}
 		&:nth-child(3n) {

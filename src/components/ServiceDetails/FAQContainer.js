@@ -1,70 +1,76 @@
 import React, { useState } from "react";
-import { Grid2 as Grid } from "@mui/material";
 import cx from "classnames";
 
-import { ColorfulText, Animate } from "@/components/common";
-
-import { useDevice } from '@/context/DeviceContext';
+import { Animate, ColorfulText } from "@/components/common";
 
 import * as styles from "./FAQContainer.module.scss";
 
 function FAQContainer(props) {
 	const { faqContent } = props;
-	const { isMobile } = useDevice();
-	const [activeIndex, setActiveIndex] = useState(0);
+	const [openIndex, setOpenIndex] = useState(0);
+
+	const handleToggle = (index) => {
+		setOpenIndex(prev => (prev === index ? null : index));
+	};
+
+	if (!faqContent || faqContent.length === 0) return null;
 
 	return (
-		<Grid size={12} container spacing={5} alignItems="flex-start">
-			{
-				faqContent.map((item, index) => (
+		<div className={styles.faqList}>
+			{faqContent.map((item, index) => {
+				const isOpen = openIndex === index;
+				return (
 					<Animate.FadeUp
-						element={Grid}
-						elementProps={{
-							size: {xs: 12, sm: 6, lg: 3},
-							container: true,
-							spacing: 0,
-						}}
 						key={item.id}
-						delay={`${index * 100}ms`}
+						delay={`${index * 80}ms`}
+						className={cx(styles.faqItem, { [styles.active]: isOpen })}
 					>
-						<Grid size={12} className={styles.count}>
-							{
-								index === activeIndex ? (
-									<ColorfulText className={styles.colorfulTextFaq}>0{item.id}.</ColorfulText>
-								) : (
-									isMobile ?
-										<ColorfulText className={styles.colorfulTextFaq}>0{item.id}.</ColorfulText>
-										:
-										<>0{item.id}.</>
-									
-									
-								)
-							}
-						</Grid>
-						<Grid
-							size={12}
-							className={cx(
-								styles.heading,
-								{
-									[styles.active]: index === activeIndex
-								}
-							)}
-							onClick={() => setActiveIndex(index)}
+						<button
+							type="button"
+							className={styles.faqHeader}
+							onClick={() => handleToggle(index)}
+							aria-expanded={isOpen}
 						>
-							{item.title}
-						</Grid>
-						{
-							index === activeIndex ? (
-								<Grid size={12} className={styles.faqContent}>
-									{item.content}
-								</Grid>
-							) : null
-						}
+							<span className={styles.faqNumber}>
+								{isOpen ? (
+									<ColorfulText className={styles.activeNumber}>
+										0{item.id}.
+									</ColorfulText>
+								) : (
+									<span>0{item.id}.</span>
+								)}
+							</span>
+							<span className={styles.faqTitle}>{item.title}</span>
+							<span className={styles.faqToggleIcon} aria-hidden="true">
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+									className={cx(styles.toggleSvg, { [styles.rotated]: isOpen })}
+								>
+									<path
+										d="M8 2V14M2 8H14"
+										stroke="currentColor"
+										strokeWidth="2"
+										strokeLinecap="round"
+									/>
+								</svg>
+							</span>
+						</button>
+						<div
+							className={cx(styles.faqCollapse, { [styles.show]: isOpen })}
+						>
+							<div className={styles.faqBody}>
+								<p className={styles.faqContentText}>{item.content}</p>
+							</div>
+						</div>
 					</Animate.FadeUp>
-				))
-			}
-		</Grid>
-	)
+				);
+			})}
+		</div>
+	);
 }
 
 export default FAQContainer;

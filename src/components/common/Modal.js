@@ -6,8 +6,7 @@ import { CloseIcon } from "@/components/Icons";
 import * as styles from "./Modal.module.scss";
 
 const style = {
-	boxShadow: 24,
-  p: 4,
+	outline: 'none',
 };
 
 function Modal(props) {

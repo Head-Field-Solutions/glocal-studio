@@ -439,9 +439,8 @@ function ServiceDetails() {
 								<ColorfulText>WHY CHOOSE US</ColorfulText>
 							</Animate.FadeUp>
 							<Grid size={12} className={styles.whyChooseUsSecondaryHeadingContainer}>
-								<Heading variant="seconndary" className={styles.uppercase}>
-									Collaboration, <br/>
-									Supervision & Speed
+								<Heading variant="secondary" className={styles.uppercase}>
+									Collaboration, Supervision & Speed
 								</Heading>
 							</Grid>
 							<Animate.ScaleIn
@@ -450,7 +449,7 @@ function ServiceDetails() {
 									size: 12,
 								}}
 							>
-								<StarGradiantIcon width="65px" height="78px" />
+								<StarGradiantIcon width="40px" height="48px" />
 							</Animate.ScaleIn>
 							<Grid size={12} className={styles.whyChooseUsHeadingContainer}>
 								<Heading className={styles.uppercase}>All in One Studio.</Heading>
@@ -507,21 +506,36 @@ function ServiceDetails() {
 					</Grid>
 				</Container>
 			</section>
-			<section className={styles.faqContainer}>
+			<section className={styles.faqSection}>
 				<Container maxWidth="xl">
-					<Grid size={12} container>
-						<Grid size={12}>
-							<img src={require("../assets/images/service-details/faq-icon.png")} alt="" className={styles.faqIcon} />
-						</Grid>
-						<Grid size={12}>
-							<div className={styles.faqHeading}>
-								<Animate.FadeUp element="span" direction="right">
-									frequently asked questions
+					<Grid size={12} container spacing={{ xs: 4, md: 8 }} alignItems="flex-start">
+						<Grid size={{ xs: 12, md: 5 }}>
+							<div className={styles.faqSidebar}>
+								<Animate.FadeUp direction="down">
+									<ColorfulText className={styles.faqBadge}>FREQUENTLY ASKED QUESTIONS</ColorfulText>
+								</Animate.FadeUp>
+								<Animate.FadeUp direction="up" delay="100ms">
+									<h2 className={styles.faqMainTitle}>
+										Got Questions? <br/>
+										We Have Answers.
+									</h2>
+								</Animate.FadeUp>
+								<Animate.FadeUp direction="up" delay="200ms">
+									<p className={styles.faqSubtitle}>
+										Everything you need to know about our deliverables, turnaround times, and working process. Can't find what you need?
+									</p>
+								</Animate.FadeUp>
+								<Animate.FadeUp direction="up" delay="300ms">
+									<LinkButton to={routes["contact-us"].href}>
+										LET'S TALK
+									</LinkButton>
 								</Animate.FadeUp>
 							</div>
 						</Grid>
+						<Grid size={{ xs: 12, md: 7 }}>
+							<FAQContainer faqContent={serviceDetails.faqContent} />
+						</Grid>
 					</Grid>
-					<FAQContainer faqContent={serviceDetails.faqContent} />
 				</Container>
 			</section>
 		</>

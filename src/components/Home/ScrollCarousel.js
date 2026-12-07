@@ -1,8 +1,10 @@
 // CarouselDemo.jsx
-import React, { useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useCallback, useState } from "react";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import cx from "classnames";
+
+import { useDevice } from "@/context/DeviceContext";
 
 import "./ScrollCarousel.scss";
 
@@ -34,6 +36,7 @@ function CharSplit({ text, className, onChars }) {
 
 export default function CarouselDemo(props) {
 	const { images, serviceName } = props;
+	const { isMobile } = useDevice();
 
   const scope = useRef(null);
   const sceneRef = useRef(null);
@@ -43,7 +46,18 @@ export default function CarouselDemo(props) {
   const gridItemRefs = useRef([]);
 	const sceneTitle = useRef(null);
 
-  const radius = 500;
+  const [isMobileScreen, setIsMobileScreen] = useState(Boolean(isMobile));
+
+  useEffect(() => {
+    const checkScreen = () => {
+      setIsMobileScreen(Boolean(isMobile) || (typeof window !== "undefined" && window.innerWidth <= 768));
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, [isMobile]);
+
+  const radius = isMobileScreen ? 175 : 500;
 
   const getTransforms = useCallback((count, r) => {
     const step = 360 / count;
@@ -68,6 +82,8 @@ export default function CarouselDemo(props) {
 
 	useEffect(() => {
 		if (!sceneRef.current) return;
+
+    const ctx = gsap.context(() => {
       const carouselEl = carouselRef.current;
       const cardsEls = cardRefs.current;
       const transforms = getTransforms(images.length, radius);
@@ -77,24 +93,22 @@ export default function CarouselDemo(props) {
         cell.style.transform = transforms[i];
       });
 
-			const titleEl = gsap.timeline({
-				defaults: { ease: "none" },
-				scrollTrigger: {
-					trigger: sceneRef.current,
-					start: "top bottom",
-					end: "bottom top",
-					scrub: true
-				}
-			})
+      const titleEl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: sceneRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      });
 
-			titleEl.fromTo(
-				sceneTitle.current,
-				{ y: -125 }, // starting offset (adjust to taste)
-				{
-					y: 125					
-				},
-				0
-			);
+      titleEl.fromTo(
+        sceneTitle.current,
+        { y: isMobileScreen ? -10 : -80 },
+        { y: isMobileScreen ? 30 : 80 },
+        0
+      );
 
       const tl = gsap.timeline({
         defaults: { ease: "sine.inOut" },
@@ -110,7 +124,10 @@ export default function CarouselDemo(props) {
         .fromTo(carouselEl, { rotationZ: 3, rotationX: 3 }, { rotationZ: -3, rotationX: -3 }, 0)
         .fromTo(cardsEls, { filter: "brightness(250%)" }, { filter: "brightness(80%)", ease: "power3" }, 0)
         .fromTo(cardsEls, { rotationZ: 10 }, { rotationZ: -10, ease: "none" }, 0);
-	}, [])
+    }, scope);
+
+    return () => ctx.revert();
+	}, [radius, images.length, getTransforms, isMobileScreen]);
 
   // Title "typing" effect – run only after chars are mounted
   useEffect(() => {

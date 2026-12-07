@@ -1,31 +1,52 @@
 .masterHead {
-	background: url("../assets/images/contact-us/masterhead.jpg") no-repeat top center;
-	background-size: contain;
-	padding: 700px 0 100px;
+	background: #060010 url("../assets/images/contact-us/masterhead.jpg") no-repeat center center;
+	background-size: cover;
+	position: relative;
+	min-height: 85vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: calc(88px + 40px) 0 40px;
+	overflow: hidden;
 }
 
 .videoWrapper {
 	position: absolute;
 	width: 100%;
+	height: 100%;
 	top: 0;
 	left: 0;
+	overflow: hidden;
+
+	&::before {
+		position: absolute;
+		content: '';
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(6, 0, 16, 0.45);
+		z-index: 1;
+	}
 
 	&::after {
 		position: absolute;
 		content: '';
 		bottom: 0;
 		left: 0;
-		height: 300px;
-    width: 100%;
-    background: linear-gradient(to top, rgba(6, 0, 16, 1) 0%, rgba(6, 0, 16, 0) 100%);
-    z-index: 1;
+		height: 250px;
+		width: 100%;
+		background: linear-gradient(to top, rgba(6, 0, 16, 1) 0%, rgba(6, 0, 16, 0) 100%);
+		z-index: 1;
 	}
 }
 
 .masterHeadVideo {
-	position: relative;
+	position: absolute;
 	width: 100%;
-	// height: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
 	object-fit: cover;
 	background: #060010;
 }
@@ -70,7 +91,7 @@
 .masterHeadInfoSection {
 	background: linear-gradient(360deg,rgba(23, 33, 61, 1) 0%, rgba(23, 33, 61, 0) 100%);
 	border-radius: 60px;
-	padding: 60px 0 100px;
+	padding: 40px 0;
 }
 
 .acturalVisualizationHeading {
@@ -95,6 +116,7 @@
 .masterHeadingHeading {
 	text-transform: uppercase;
 	color: #f3f2ee;
+	font-size: clamp(2.2rem, 4.2vw, 4rem);
 }
 
 .masterHeadText {
@@ -116,7 +138,7 @@
 
 .qualityMetricsContainer {
 	background: #060010;
-	padding: 80px 0 360px;
+	padding: 80px 0 80px;
 	position: relative;
 }
 
@@ -166,14 +188,15 @@
 	&::after {
 		content: "";
 		background: #060010;
-    height: 200px;
+		height: 80px;
 		position: absolute;
 		width: 50%;
-    top: -2px;
+		top: -2px;
+		z-index: 1;
 	}
 
 	&::before {
-    clip-path: polygon(0 1%, 0% 100%, 100% 0);
+		clip-path: polygon(0 1%, 0% 100%, 100% 0);
 		left: 0;
 	}
 
@@ -184,10 +207,10 @@
 }
 
 .starIcon {
-	width: 200px;
-	height: 230px;
+	width: 140px;
+	height: 160px;
 	position: absolute;
-	top: -95px;
+	top: -60px;
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 2;
@@ -195,14 +218,14 @@
 
 .mapFrameContainer {
 	width: 100%;
-	height: 120vh;
+	height: 480px;
 
 	&::after {
 		position: absolute;
 		width: 100%;
-		height: 50%;
+		height: 35%;
 		content: "";
-		background: linear-gradient(to top, rgba(249, 247, 244, 1) 0%, rgba(249, 247, 244, 0) 100%);;
+		background: linear-gradient(to top, rgba(249, 247, 244, 1) 0%, rgba(249, 247, 244, 0) 100%);
 		bottom: 0;
 		left: 0;
 	}
@@ -210,7 +233,7 @@
 
 .mapFrame {
 	width: 100%;
-	height: 120vh;
+	height: 480px;
 	border: 0;
 	display: block;
 	// position: relative;
@@ -219,7 +242,7 @@
 .gallerySection {
 	width: 100%;
 	background: #f9f7f4;
-	padding: 80px 0;
+	padding: 60px 0 40px;
 }
 
 .advantageText {
@@ -228,7 +251,7 @@
 }
 
 .glocalPrespectiveText {
-	margin-bottom: 80px;
+	margin-bottom: 40px;
 }
 
 .imageListRoot {
@@ -290,10 +313,15 @@
 
 @media screen and (max-width: 899px) {
 	.masterHead {
-		padding: 75vh 0 0;
+		min-height: 85vh;
+		padding: 110px 0 60px;
+	}
+	.masterHeadingHeading {
+		font-size: 2rem !important;
+		line-height: 1.15 !important;
 	}
 	.videoWrapper, .masterHeadVideo{
-		height: 100vh;
+		height: 100%;
 	}
 	.masterHeadInfoSection {
 		background: transparent;
@@ -314,7 +342,7 @@
 		border-radius: 20px;
 	}
 	.qualityMetricsContainer {
-		padding: 50px 0 0px;
+		padding: 50px 0 20px;
 	}
 	
 	.advantageText {
@@ -322,11 +350,7 @@
 	}
 
 	.glocalPrespectiveText {
-		margin-bottom: 0;
-	}
-
-	.glocalPrespectiveText {
-		margin-bottom: 32px;
+		margin-bottom: 24px;
 	}
 
 	.contactFormSmallHeading {
@@ -339,17 +363,22 @@
 	}
 
 	.starIcon {
-		width: 100px;
-		height: 130px;
-		top: -51px;
+		width: 80px;
+		height: 100px;
+		top: -35px;
 	}
 
 	.mapContainer {
-		margin-top: 120px;
+		margin-top: 40px;
 
 		&::before,
 		&::after {
 			height: 30px;
 		}
+	}
+
+	.mapFrameContainer,
+	.mapFrame {
+		height: 340px;
 	}
 }

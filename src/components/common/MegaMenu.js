@@ -13,7 +13,7 @@ import * as styles from "./MegaMenu.module.scss";
 
 function MegaMenu({ onClose }) {
 	return (
-		<Container className={styles.container} onMouseLeave={onClose}>
+		<Container className={styles.container}>
 			<Grid container size={12} spacing={4}>
 				{
 					servicesArray.map((service) => (
@@ -24,7 +24,7 @@ function MegaMenu({ onClose }) {
 							alignItems="flex-start"
 							className={styles.menuItem}
 						>
-							<Link to={service.link} className={styles.link}>					
+							<Link to={service.link} className={styles.link} onClick={onClose}>					
 								<div className={styles.starIcon}>
 									<StarGradiantIcon />
 								</div>

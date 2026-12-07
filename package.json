@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "npm-run-all --parallel dev:*",
-    "dev:server": "node scripts/wait-for-build.js && nodemon --watch build --exec \"node --env-file-if-exists=.env build/public/server.js\"",
+    "dev:server": "node scripts/wait-for-build.js && nodemon --no-stdin --delay 1 --watch build/public/server.js --exec \"node --env-file-if-exists=.env build/public/server.js\"",
     "dev:build-server": "webpack --config webpack.server.js --watch",
     "dev:build-client": "webpack --config webpack.client.js --watch",
     "build": "npm-run-all --parallel build:*",
@@ -41,6 +41,7 @@
     "react": "^18.2.0",
     "react-device-detect": "^2.2.3",
     "react-dom": "^18.2.0",
+    "react-google-recaptcha": "^3.1.0",
     "react-helmet-async": "^2.0.5",
     "react-hook-form": "^7.56.1",
     "react-router-dom": "^6.21.1",

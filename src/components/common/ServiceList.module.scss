@@ -1,7 +1,7 @@
 .fullSuiteSolutionSection {
 	background: #f2f0ea url("../../assets/images/fullsuite-solution-bg.jpg") no-repeat top center;
 	background-size: cover;
-	padding: 140px 0;
+	padding: 80px 0 60px;
 }
 
 .fullSuiteMainHeading {
@@ -22,7 +22,7 @@
 .fullSuiteBottomHeading {
 	text-align: center;
 	font-weight: 600;
-	margin: 120px 0 40px;
+	margin: 60px 0 32px;
 }
 
 .normalText {
@@ -31,7 +31,7 @@
 
 @media screen and (max-width: 899px) {
 	.fullSuiteSolutionSection {
-		padding: 100px 0;
+		padding: 50px 0 40px;
 	}
 
 	.fullSuiteMainHeading {
@@ -57,7 +57,7 @@
 	}
 
 	.fullSuiteBottomHeading {
-		margin-top: 50px;
+		margin-top: 36px;
 	}
 
 	.fullSuiteBtnGroup > div {
