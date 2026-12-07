@@ -55,18 +55,19 @@ function About() {
 						<source src={masterHeadVideoSmall} type="video/webm" />
 						<source src={masterHeadVideo} type="video/mp4" />
 					</video>
+
 				</div>
 				<Container maxWidth="xl" className={styles.mainContainer}>
 					<Grid
 						size={12}
 						container
 						className={cx(styles.masterHeadInfoSection, styles.textCenter)}
-						spacing={{xs: 1, md: 4}}
+						spacing={{ xs: 1, md: 4 }}
 					>
 						<Animate.ScaleIn
 							element={Grid}
 							elementProps={{
-								size: 12, 
+								size: 12,
 								justifyContent: "center",
 							}}
 						>
@@ -82,16 +83,16 @@ function About() {
 						>
 							ABOUT GLOCAL STUDIO
 						</Animate.FadeUp>
-						<Grid size={12} mb={{xs:2, md:0}}>
+						<Grid size={12} mb={{ xs: 2, md: 0 }}>
 							<Heading className={cx(styles.masterHeadingHeading, styles.extraLightText)}>From Earthly Plans to</Heading>
 							<Heading className={styles.masterHeadingHeading}>Cosmic Visuals</Heading>
 						</Grid>
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, md: 8},
-								offset: {xs:0, md:2},
-								mb:{xs:2, md:0}
+								size: { xs: 12, md: 8 },
+								offset: { xs: 0, md: 2 },
+								mb: { xs: 2, md: 0 }
 							}}
 							className={cx(styles.masterHeadText, styles.textWhite)}
 						>
@@ -100,7 +101,7 @@ function About() {
 						<Grid size={12}>
 							<LinkButton
 								to={routes.services.href}
-								style={{ "--button-bg": "#060010", "--button-text-color":  "#f3f2ee" }}
+								style={{ "--button-bg": "#060010", "--button-text-color": "#f3f2ee" }}
 							>
 								explore our services
 							</LinkButton>
@@ -111,8 +112,8 @@ function About() {
 			<section className={styles.beyondSection}>
 				<Container maxWidth="xl">
 					<Grid size={12} container>
-						<Grid size={{xs: 12, lg: 10}} offset={{xs: 0, lg: 1}} container spacing={6}>
-							{isMobile && 
+						<Grid size={{ xs: 12, lg: 10 }} offset={{ xs: 0, lg: 1 }} container spacing={6}>
+							{isMobile &&
 								<Grid size={12} ref={astronautImage} textAlign={"center"}>
 									<motion.img
 										src={require("../assets/images/about-us/astronaut.png")}
@@ -124,13 +125,13 @@ function About() {
 									/>
 								</Grid>
 							}
-							<Grid size={{xs: 12, md: 6}}>
+							<Grid size={{ xs: 12, md: 6 }}>
 								<Heading className={styles.textWhite}>Design.</Heading>
 								<Heading className={cx(styles.textWhite, styles.extraLightText)}>Beyond</Heading>
 								<Heading className={cx(styles.textWhite, styles.extraLightText)}>Imagination.</Heading>
 							</Grid>
-							<Grid size={{xs: 12, md: 6}} container spacing={3} className={styles.beyondInfoContent}>
-								{!isMobile && 
+							<Grid size={{ xs: 12, md: 6 }} container spacing={3} className={styles.beyondInfoContent}>
+								{!isMobile &&
 									<Grid size={12} ref={astronautImage}>
 										<motion.img
 											src={require("../assets/images/about-us/astronaut.png")}
@@ -142,7 +143,7 @@ function About() {
 										/>
 									</Grid>
 								}
-								
+
 								<Grid size={12}>
 									<Heading variant="secondary" className={cx(styles.textWhite, styles.lightText, styles.beyondSecoundaryHeading)}>
 										We don't just render- we venture into the unknown and deliver the extraordinary.
@@ -173,11 +174,11 @@ function About() {
 			</section>
 			<section className={styles.visionMissionSection}>
 				<Container maxWidth="xl">
-					<Grid size={12} container spacing={{xs: 0, md: 6}} className={styles.visionMissionContentSection}>
-						<Grid size={{xs: 12, md: 6}} container mb={{xs: 4, md:0}}>
+					<Grid size={12} container spacing={{ xs: 0, md: 6 }} className={styles.visionMissionContentSection}>
+						<Grid size={{ xs: 12, md: 6 }} container mb={{ xs: 4, md: 0 }}>
 							<Grid size={12} className={styles.missionVisionContainer}>
 								<Grid size={12} container spacing={2} alignItems="center">
-									<Grid size={{xs : 12, sm: 6}}>
+									<Grid size={{ xs: 12, sm: 6 }}>
 										<Heading className={styles.lightText}>Our</Heading>
 										<Heading className={styles.lightText}>Mission</Heading>
 									</Grid>
@@ -185,14 +186,14 @@ function About() {
 										element={Grid}
 										className={styles.missionVisionContent}
 										elementProps={{
-											size: {xs:12, sm:6}
+											size: { xs: 12, sm: 6 }
 										}}
 									>
 										Our mission is to make visualization a universal language - helping companies and creators translate complex ideas into visual clarity and emotional resonance.
 									</Animate.FadeUp>
 								</Grid>
 								<Grid size={12} container>
-									<Grid size={12} className={styles.starContentContainer} mt={{xs: 4, md:0}}>
+									<Grid size={12} className={styles.starContentContainer} mt={{ xs: 4, md: 0 }}>
 										<Animate.ScaleIn>
 											<StarGradiantIcon width="30px" height="33px" />
 										</Animate.ScaleIn>
@@ -203,10 +204,10 @@ function About() {
 								</Grid>
 							</Grid>
 						</Grid>
-						<Grid size={{xs: 12, md: 6}} container>
+						<Grid size={{ xs: 12, md: 6 }} container>
 							<Grid size={12} className={styles.missionVisionContainer}>
 								<Grid size={12} container spacing={2} alignItems="center">
-									<Grid size={{xs : 12, sm: 6}}>
+									<Grid size={{ xs: 12, sm: 6 }}>
 										<Heading className={styles.lightText}>Our</Heading>
 										<Heading className={styles.lightText}>Vision</Heading>
 									</Grid>
@@ -214,14 +215,14 @@ function About() {
 										element={Grid}
 										className={styles.missionVisionContent}
 										elementProps={{
-											size: {xs:12, sm:6}
+											size: { xs: 12, sm: 6 }
 										}}
 									>
 										Our vision is to redefine how the world experiences visualization—by transforming imagination into structured, intelligent, and emotionally resonant visual storytelling.
 									</Animate.FadeUp>
 								</Grid>
 								<Grid size={12} container>
-									<Grid size={12} className={styles.starContentContainer}  mt={{xs: 4, md:0}}>
+									<Grid size={12} className={styles.starContentContainer} mt={{ xs: 4, md: 0 }}>
 										<Animate.ScaleIn>
 											<StarGradiantIcon width="30px" height="33px" />
 										</Animate.ScaleIn>
@@ -241,8 +242,8 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, md: 12},
-								offset: {xs: 0, md: 0},
+								size: { xs: 12, md: 12 },
+								offset: { xs: 0, md: 0 },
 							}}
 							className={styles.visionMissionCenterContent}
 						>
@@ -253,9 +254,9 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, sm: 6, md: 3},
+								size: { xs: 12, sm: 6, md: 3 },
 								container: true,
-								spacing: {xs: 0, sm: 3, md: 3},
+								spacing: { xs: 0, sm: 3, md: 3 },
 							}}
 							delay="0ms"
 						>
@@ -266,7 +267,7 @@ function About() {
 									className={styles.visionMisionIcon}
 								/>
 							</Grid>
-							<Grid size={12} mb={{xs: 2, md:0}} className={styles.visionMissionBoxHeading}>Client-Centric</Grid>
+							<Grid size={12} mb={{ xs: 2, md: 0 }} className={styles.visionMissionBoxHeading}>Client-Centric</Grid>
 							<Grid size={12}>
 								We don't just take briefs-we listen, question, and understand your goals to deliver solutions tailored exactly to your vision.
 							</Grid>
@@ -274,9 +275,9 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, sm: 6, md: 3},
+								size: { xs: 12, sm: 6, md: 3 },
 								container: true,
-								spacing: {xs: 0, sm: 3, md: 3},
+								spacing: { xs: 0, sm: 3, md: 3 },
 							}}
 							delay="100ms"
 						>
@@ -287,7 +288,7 @@ function About() {
 									className={styles.visionMisionIcon}
 								/>
 							</Grid>
-							<Grid size={12} mb={{xs: 2, md:0}} className={styles.visionMissionBoxHeading}>End-to-End Clarity</Grid>
+							<Grid size={12} mb={{ xs: 2, md: 0 }} className={styles.visionMissionBoxHeading}>End-to-End Clarity</Grid>
 							<Grid size={12}>
 								From early sketches and mockups to photorealistic renders and execution-ready drawings, we ensure seamless clarity throughout.
 							</Grid>
@@ -295,9 +296,9 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, sm: 6, md: 3},
+								size: { xs: 12, sm: 6, md: 3 },
 								container: true,
-								spacing: {xs: 0, sm: 3, md: 3},
+								spacing: { xs: 0, sm: 3, md: 3 },
 							}}
 							delay="200ms"
 						>
@@ -308,7 +309,7 @@ function About() {
 									className={styles.visionMisionIcon}
 								/>
 							</Grid>
-							<Grid size={12} mb={{xs: 2, md:0}} className={styles.visionMissionBoxHeading}>Technical Depth</Grid>
+							<Grid size={12} mb={{ xs: 2, md: 0 }} className={styles.visionMissionBoxHeading}>Technical Depth</Grid>
 							<Grid size={12}>
 								Each render undergoes expert review by architects, interior designers, and product specialists-guaranteeing precision, design integrity, and refined visual quality.
 							</Grid>
@@ -316,9 +317,9 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, sm: 6, md: 3},
+								size: { xs: 12, sm: 6, md: 3 },
 								container: true,
-								spacing: {xs: 0, sm: 3, md: 3},
+								spacing: { xs: 0, sm: 3, md: 3 },
 							}}
 							delay="300ms"
 						>
@@ -329,7 +330,7 @@ function About() {
 									className={styles.visionMisionIcon}
 								/>
 							</Grid>
-							<Grid size={12} mb={{xs: 2, md:0}} className={styles.visionMissionBoxHeading}>Collaborative</Grid>
+							<Grid size={12} mb={{ xs: 2, md: 0 }} className={styles.visionMissionBoxHeading}>Collaborative</Grid>
 							<Grid size={12}>
 								We integrate smoothly with designers, contractors, and vendors, creating a streamlined process guaranteeing cohesive outcomes.
 							</Grid>
@@ -345,14 +346,14 @@ function About() {
 				<Container maxWidth="xl">
 					<Grid size={12} container spacing={3} className={styles.textCenter}>
 						<Grid size={12}>
-							<Heading className={cx(styles.textWhite, styles.extraLightText)}>The Glocal {isMobile && <br/>}Studio</Heading>
+							<Heading className={cx(styles.textWhite, styles.extraLightText)}>The Glocal {isMobile && <br />}Studio</Heading>
 							<Heading className={styles.textWhite}>Advantage</Heading>
 						</Grid>
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, md: 8},
-								offset: {xs: 0, md: 2},
+								size: { xs: 12, md: 8 },
+								offset: { xs: 0, md: 2 },
 							}}
 							className={cx(styles.advantageText, styles.textWhite, styles.glocalPrespectiveText)}
 						>
@@ -364,7 +365,7 @@ function About() {
 						</Animate.FadeUp>
 					</Grid>
 					<Grid size={12} container spacing={4} alignItems="flex-start" className={styles.qualityMetricsContainer}>
-						<Grid size={{xs: 12, md: 6}} container>
+						<Grid size={{ xs: 12, md: 6 }} container>
 							<Animate.FadeUp
 								element={Grid}
 								elementProps={{
@@ -376,8 +377,8 @@ function About() {
 									background: "rgba(23, 32, 60, 0.7)"
 								}}
 							>
-								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{xs: 2, md: 4}}>
-									<Grid size={{xs: 12, sm: 6}}>
+								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{ xs: 2, md: 4 }}>
+									<Grid size={{ xs: 12, sm: 6 }}>
 										<Heading variant="secondary" className={cx(styles.fontNormal, styles.textWhite)}>
 											Scalable & Reliable
 										</Heading>
@@ -385,7 +386,7 @@ function About() {
 									<Animate.FadeUp
 										element={Grid}
 										elementProps={{
-											size: {xs: 12, sm: 6},
+											size: { xs: 12, sm: 6 },
 										}}
 										className={styles.textWhite}
 									>
@@ -405,8 +406,8 @@ function About() {
 									background: "rgba(242, 240, 234, 0.7)"
 								}}
 							>
-								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{xs: 0, sm: 5}} alignItems="flex-end">
-									<Grid size={{xs: 12, sm: 9}} sx={{ order: { xs: 2, sm: 0 } }} container spacing={{xs: 2, md:3}}>
+								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{ xs: 0, sm: 5 }} alignItems="flex-end">
+									<Grid size={{ xs: 12, sm: 9 }} sx={{ order: { xs: 2, sm: 0 } }} container spacing={{ xs: 2, md: 3 }}>
 										<Grid size={12}>
 											<Heading variant="secondary" className={styles.fontNormal}>
 												Idea Meets Visualization
@@ -424,7 +425,7 @@ function About() {
 									<Animate.ScaleIn
 										element={Grid}
 										elementProps={{
-											size: {xs: 12, sm: 3},
+											size: { xs: 12, sm: 3 },
 											// sx:{display: { xs: "none", sm: "flex" }}
 										}}
 									>
@@ -437,12 +438,12 @@ function About() {
 								</Grid>
 							</Animate.FadeUp>
 						</Grid>
-						<Grid size={{xs: 12, md: 6}} container>
+						<Grid size={{ xs: 12, md: 6 }} container>
 							<Animate.FadeUp
 								element={Grid}
 								elementProps={{
 									size: 12,
-									sx:{ order: { xs: 4, md: 3 } }
+									sx: { order: { xs: 4, md: 3 } }
 								}}
 								className={styles.glassContainer}
 								direction="left"
@@ -451,8 +452,8 @@ function About() {
 									background: "rgba(242, 240, 234, 0.7)"
 								}}
 							>
-								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{xs: 0, sm: 5}} alignItems="flex-end">
-									<Grid size={{xs: 12, sm: 9}} sx={{ order: { xs: 2, sm: 0 } }} container spacing={{xs: 2, md:3}}>
+								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{ xs: 0, sm: 5 }} alignItems="flex-end">
+									<Grid size={{ xs: 12, sm: 9 }} sx={{ order: { xs: 2, sm: 0 } }} container spacing={{ xs: 2, md: 3 }}>
 										<Grid size={12}>
 											<Heading variant="secondary" className={styles.fontNormal}>
 												Global Perspective, Local Precision
@@ -470,7 +471,7 @@ function About() {
 									<Animate.ScaleIn
 										element={Grid}
 										elementProps={{
-											size: {xs: 12, sm: 3},
+											size: { xs: 12, sm: 3 },
 											// sx:{display: { xs: "none", sm: "flex" }}
 										}}
 									>
@@ -493,8 +494,8 @@ function About() {
 									background: "rgba(23, 32, 60, 0.7)"
 								}}
 							>
-								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{xs: 2, md: 4}}>
-									<Grid size={{xs: 12, sm: 6}}>
+								<Grid size={12} container className={styles.glassContainerWrapper} spacing={{ xs: 2, md: 4 }}>
+									<Grid size={{ xs: 12, sm: 6 }}>
 										<Heading variant="secondary" className={cx(styles.fontNormal, styles.textWhite)}>
 											Partnership-Oriented
 										</Heading>
@@ -502,7 +503,7 @@ function About() {
 									<Animate.FadeUp
 										element={Grid}
 										elementProps={{
-											size: {xs: 12, sm: 6},
+											size: { xs: 12, sm: 6 },
 										}}
 										className={styles.textWhite}
 									>
@@ -514,12 +515,12 @@ function About() {
 					</Grid>
 				</Container>
 			</section>
-			{!isMobile && 
+			{!isMobile &&
 				<section className={styles.curvedLoopSection}>
 					<CurvedLoop marqueeText="Not just a team-an expedition of thinkers, makers, and visionaries." />
 				</section>
 			}
-			
+
 			<section className={styles.explorerSection}>
 				<Container maxWidth="xl">
 					<Grid size={12} container spacing={3} className={styles.textCenter}>
@@ -530,24 +531,24 @@ function About() {
 						<Animate.FadeUp
 							element={Grid}
 							elementProps={{
-								size: {xs: 12, md: 8},
-								offset: {xs: 0, md: 2},
+								size: { xs: 12, md: 8 },
+								offset: { xs: 0, md: 2 },
 							}}
 							className={styles.advantageText}
 						>
 							Every project we deliver is shaped by a multidisciplinary team of artists, designers and visualization experts-driven by precision, collaboration, and a shared pursuit of excellence.
 						</Animate.FadeUp>
 					</Grid>
-					<Grid size={12} container spacing={{xs: 3, md: 6}} alignItems="flex-start" className={styles.teamSection}>
-						<Grid size={{xs: 12, md: 6}}>
+					<Grid size={12} container spacing={{ xs: 3, md: 6 }} alignItems="flex-start" className={styles.teamSection}>
+						<Grid size={{ xs: 12, md: 6 }}>
 							<img
 								src={require("../assets/images/about-us/vasu-dev-chawla.jpg")}
 								alt=""
 								className={styles.teamMainImage}
 							/>
 						</Grid>
-						<Grid size={{xs: 12, md: 6}} container spacing={0}>
-							<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{xs: 2, md:0}}>
+						<Grid size={{ xs: 12, md: 6 }} container spacing={0}>
+							<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{ xs: 2, md: 0 }}>
 								<Heading variant="secondary" direction="down">Vasu Dev Chawla</Heading>
 								{isMobile &&
 									<Animate.ScaleIn style={{
@@ -584,10 +585,10 @@ function About() {
 								}}
 								className={styles.teamContent}
 							>
-								With a strong background in architecture and design, Vasu Dev Chawla leads operations at Glocal Studio. He has worked on diverse projects across India, the Middle East, and the USA, spanning residential, commercial, and hospitality sectors.<br/>
-								<br/>
-								Vasu specializes in ensuring seamless coordination between design vision and technical execution, overseeing the delivery of visualization, drafting, and detailing services with a sharp focus on quality and client satisfaction.<br/>
-								<br/>
+								With a strong background in architecture and design, Vasu Dev Chawla leads operations at Glocal Studio. He has worked on diverse projects across India, the Middle East, and the USA, spanning residential, commercial, and hospitality sectors.<br />
+								<br />
+								Vasu specializes in ensuring seamless coordination between design vision and technical execution, overseeing the delivery of visualization, drafting, and detailing services with a sharp focus on quality and client satisfaction.<br />
+								<br />
 								Passionate about bridging creativity with practicality, he works closely with both design teams and clients, making Glocal Studio a trusted partner for architects, developers, and homeowners alike.
 							</Animate.FadeUp>
 							{!isMobile &&
@@ -612,8 +613,8 @@ function About() {
 							}
 						</Grid>
 					</Grid>
-					<Grid size={12} container spacing={{xs: 6, md: 4}} alignItems="flex-start">
-						<Grid size={{xs: 12, md: 6}} container spacing={3}>
+					<Grid size={12} container spacing={{ xs: 6, md: 4 }} alignItems="flex-start">
+						<Grid size={{ xs: 12, md: 6 }} container spacing={3}>
 							<Animate.FadeUp
 								direction="right"
 								element={Grid}
@@ -634,10 +635,10 @@ function About() {
 									direction="right"
 									element={Grid}
 									elementProps={{
-										size: {xs: 12, sm: 5}
+										size: { xs: 12, sm: 5 }
 									}}
 								>
-									<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{xs: 2, md:0}}>
+									<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{ xs: 2, md: 0 }}>
 										<div className={styles.teamMemberName}>Kunal Jaggi</div>
 										{isMobile &&
 											<a
@@ -652,7 +653,7 @@ function About() {
 													alt=""
 												/>
 											</a>
-										}		
+										}
 									</Grid>
 									<div className={styles.teamMemberPosition}>Founder & Managing Director</div>
 									{!isMobile &&
@@ -677,14 +678,14 @@ function About() {
 									element={Grid}
 									className={styles.teamParagraph}
 									elementProps={{
-										size: {xs: 12, sm: 7}
+										size: { xs: 12, sm: 7 }
 									}}
 								>
 									Kunal drives Glocal Studio's creative vision with over two decades of design expertise. He combines strategy, technology, and artistry to deliver visuals that inspire and impress globally.
 								</Animate.FadeUp>
 							</Grid>
 						</Grid>
-						<Grid size={{xs: 12, md: 6}} container spacing={3}>
+						<Grid size={{ xs: 12, md: 6 }} container spacing={3}>
 							<Animate.FadeUp
 								direction="left"
 								element={Grid}
@@ -705,10 +706,10 @@ function About() {
 									direction="right"
 									element={Grid}
 									elementProps={{
-										size: {xs: 12, sm: 5}
+										size: { xs: 12, sm: 5 }
 									}}
 								>
-									<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{xs: 2, md:0}}>
+									<Grid size={12} container alignItems="top" justifyContent="space-between" spacing={{ xs: 2, md: 0 }}>
 										<div className={styles.teamMemberName}>Srishti Khatri</div>
 										{isMobile &&
 											<a
@@ -749,7 +750,7 @@ function About() {
 									element={Grid}
 									className={styles.teamParagraph}
 									elementProps={{
-										size: {xs: 12, sm: 7}
+										size: { xs: 12, sm: 7 }
 									}}
 								>
 									Srishti Khatri is a visionary leader transforming ideas into compelling visuals. Her grounded, decisive, and collaborative approach nurtures and refines every concept with clarity and purpose. She empowers others, builds effective systems, and creates impact through creativity and consistency.
