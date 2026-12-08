@@ -14,7 +14,6 @@ import logo from "@/assets/images/footer-logo.png";
 import instagramIcon from "@/assets/images/instagram-icon.png";
 import linkedinIcon from "@/assets/images/linkedin-icon.png";
 
-
 import { useDevice } from '@/context/DeviceContext';
 
 import GlassContainer from './GlassContainer';
