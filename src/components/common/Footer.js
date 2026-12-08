@@ -163,7 +163,7 @@ function Footer() {
 							</Grid>
 						</Grid>
 						<Grid size={12}>
-							Got a vision? Let&apos;s sketch it together-no obligations.
+							Got a vision? Let's sketch it together-no obligations.
 						</Grid>
 					</Animate.FadeUp>
 					<Animate.FadeUp
