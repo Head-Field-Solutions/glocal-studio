@@ -8,7 +8,6 @@ import { ArrowUpFilled } from "./components/Icons";
 
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
-
 import { routes } from "./utils/routesPath";
 import { initRecaptchaChallengeHandler } from "./utils/recaptchaChallengeHandler";
 
